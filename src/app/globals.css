@@ -1,45 +1,104 @@
 @import url('https://fonts.googleapis.com/css2?family=Tangerine:wght@400;705&display=swap');
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
 
+/*  НАЛАШТУВАННЯ СВІТЛОЇ ТЕМИ */
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --header-bg: #8fbc9e;
+  --card-bg: #8fbc9e;
+  --card-text: #1b4c24;
+  --badge-bg: #ffffff;
+  --badge-text: #475569;
+  --header-shadow: 0 4px 30px -5px rgb(4, 46, 12);
 }
 
+/*  НАЛАШТУВАННЯ ТЕМНОЇ ТЕМИ */
+:root.dark {
+  --background: #121824;
+  --foreground: #f1f5f9;
+
+  --header-bg: #1e293b;
+  --card-bg: #1e293b;
+  --card-text: #ddf3ec;
+  --badge-bg: #334155;
+  --badge-text: #f8fafc;
+  --header-shadow: 0 4px 20px rgb(87, 127, 221);
+}
+
+/*  РЕЄСТРАЦІЯ ЗМІННИХ ДЛЯ ТАЙЛВІНДУ */
 @theme inline {
+  --shadow-header: var(--header-shadow);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: --font-geist-sans;
   --font-mono: --font-geist-mono;
+  --font-tangerine: "Tangerine", cursive;
 
-    --font-tangerine: "Tangerine", cursive;
-
-    --color-forest-deep: #8fbc9eFF;
-    --color-forest-moss: #1B4C24FF;
-    --color-nordic-sand: #bcb6b6FF;
-    --color-nordic-mint: #d9f6e5FF;
-
-
+  --color-header-bg: var(--header-bg);
+  --color-card-bg: var(--card-bg);
+  --color-card-text: var(--card-text);
+  --color-badge-bg: var(--badge-bg);
+  --color-badge-text: var(--badge-text);
 }
 
-
-/*@media (prefers-color-scheme: dark) {*/
-/*  :root {*/
-/*    --background: #0a0a0a;*/
-/*    --foreground: #ededed;*/
-/*  }*/
-/*}*/
-@media (prefers-color-scheme: dark) {
-    :root {
-        --background: #121824;
-        --foreground: #f1f5f9;
-    }
-}
-
-
+/*  БОДІ */
 body {
-  background: var(--background);
+  margin: 0;
+  min-height: 100vh;
+  position: relative;
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+  transition: color 0.4s ease;
+  isolation: isolate;
+}
+
+/* Окремий таймер для анімації руху туману */
+@keyframes nordic-mist {
+  0% { background-position: 0 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0 50%; }
+}
+
+/* СВІТЛИЙ СКАНДИНАВСЬКИЙ ТУМАН (Ранковий ліс) */
+body::after {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  background: linear-gradient(-45deg, #f4f7f5, #e3ece6, #edf2ee, #f8faf9);
+  background-size: 400% 400%;
+  animation: nordic-mist 18s ease infinite;
+  opacity: 1;
+  transition: opacity 0.4s ease;
+}
+
+/* ТЕМНИЙ СКАНДИНАВСЬКИЙ ТУМАН (Нордична ніч) */
+body::before {
+  content: "";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1; /* Знаходиться під світлим шаром */
+  background: linear-gradient(-45deg, #0b130e, #121e16, #162224, #252e45);
+  background-size: 400% 400%;
+  animation: nordic-mist 18s ease infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+/* ПЕРЕМИКАННЯ ТЕМИ */
+:root.dark body::after {
+  opacity: 0;
+
+}
+
+:root.dark body::before {
+  opacity: 1;
+
 }

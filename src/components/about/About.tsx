@@ -1,14 +1,15 @@
- const About = () => {
+const About = () => {
     return (
         <div>
             <section id="about" className="flex flex-col gap-4">
                 <h2 className="text-xs font-mono tracking-widest text-emerald-700 uppercase">01. About Me</h2>
-                <h1 className="text-4xl font-bold text-slate-800">Welcome to my portfolio!</h1>
-                <p className="text-base text-slate-600 max-w-2xl leading-relaxed">
-                    Junior Full-Stack JavaScript Developer with hands-on experience building web applications using React, TypeScript, Node.js, and NestJS. Specialized in
-                    developing robust systems featuring REST APIs, JWT authentication, and Role-Based Access Control (RBAC). Committed to writing clean, maintainable code
-                    following industry best practices. Continuously expanding expertise in NestJS and React, with a strong focus on accurate data handling and system
-                    stability.
+                <h1 className="text-4xl font-bold text-card-text">Welcome to my portfolio!</h1>
+                <p className="text-base text-card-text max-w-2xl leading-relaxed">
+                    Junior Full-Stack Developer based in Ukraine.
+                    I spent some time working in accounting, but eventually realized that I enjoy building systems much more than just calculating them.
+                    Now, I apply that same focus on precision and logic to building structured backends.
+                    I strive to write readable code and follow best practices while deep-diving into NestJS and React,
+                    making sure every piece of data is handled correctly and the system works seamlessly.
 
                 </p>
             </section>
