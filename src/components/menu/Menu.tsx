@@ -1,21 +1,22 @@
 import * as React from "react";
+import Link from "next/link";
 
 const Menu = () => {
     return (
         <div>
-            <nav>
+           <nav className="hidden md:flex gap-6">
                 <ul className="flex flex-row items-center gap-8 font-tangerine text-4xl m-0 p-0 list-none">
                     <li>
-                        <a href="/about" className="hover:text-orange-200 transition-colors duration-300">About</a>
+                        <Link href="/#about" className="hover:text-orange-200 transition-colors duration-300">About</Link>
                     </li>
                     <li>
-                        <a href="/projects" className="hover:text-orange-200 transition-colors duration-300">Projects</a>
+                        <Link href="/#skills" className="hover:text-orange-200 transition-colors duration-300">Skills</Link>
                     </li>
                     <li>
-                        <a href="/skills" className="hover:text-orange-200 transition-colors duration-300">Skills</a>
+                        <Link href="/#projects" className="hover:text-orange-200 transition-colors duration-300">Projects</Link>
                     </li>
                     <li>
-                        <a href="/contact" className="hover:text-orange-200 transition-colors duration-300">Contact</a>
+                        <Link href="/#contact" className="hover:text-orange-200 transition-colors duration-300">Contact</Link>
                     </li>
                 </ul>
             </nav>

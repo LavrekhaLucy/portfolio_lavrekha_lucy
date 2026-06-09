@@ -1,17 +1,10 @@
 import React from 'react';
+import {email, github, linkedin, telegram} from "@/components/res_constants/info";
 
 const Contact = () => {
-    // Ваші дані
-    const email = "lavrehaludmila@gmail.com ";
-    const github = "https://github.com/LavrekhaLucy";
-    const telegram = "https://t.me/Lavrekha_Liudmyla";
-    const linkedin = "https://linkedin.com/in/liudmyla-lavrekha";
-
     return (
-        <section className="p-6 rounded-xl bg-header-bg dark:bg-slate-900 border border-gray-200 dark:border-slate-800 transition duration-150 text-center">
-            <h2 className="p-5  flex justify-center  text-xl font-extrabold text-card-text dark:text-white mb-4">Contact me</h2>
+        <section id="contact" className="p-6 rounded-xl bg-header-bg dark:bg-slate-900 border border-gray-200 dark:border-slate-800 transition duration-150 text-center">
 
-            {/* Контейнер для іконок */}
             <div className="flex  justify-center gap-5">
 
                 {/* Email */}

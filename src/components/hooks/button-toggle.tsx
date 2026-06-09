@@ -31,7 +31,8 @@ export default function IconButtonToggle() {
     return (
         <button
             onClick={toggleTheme}
-            className="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 hover:ring-2 hover:ring-gray-300 dark:hover:ring-slate-700 transition-all cursor-pointer"
+            className="p-2 rounded-lg bg-gray-100 dark:bg-slate-800 text-gray-800 dark:text-gray-200 hover:ring-2 hover:ring-gray-300 dark:hover:ring-slate-700 transition-all cursor-pointer block  "
+
         >
             {isDark ? (
                 /* Іконка Сонця */
